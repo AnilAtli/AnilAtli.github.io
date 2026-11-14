@@ -11,6 +11,18 @@ type PersonalProject = {
 
 const personalProjects: PersonalProject[] = [
   {
+    slug: "knit-pull",
+    name: "Knit Pull!",
+    icon: "/self-development/knit-pull/icon-bfb1da86f5.webp",
+    screenshotWidth: 739,
+    screenshotHeight: 1599,
+    screenshots: [
+      { src: "/self-development/knit-pull/level-5-60f37f0a4e.webp", caption: "Level 5" },
+      { src: "/self-development/knit-pull/level-11-f0b123c80c.webp", caption: "Level 11" },
+      { src: "/self-development/knit-pull/level-8-cd1a7666fc.webp", caption: "Level 8" },
+    ],
+  },
+  {
     slug: "arrow-voxel",
     name: "Arrow Voxel",
     icon: "/self-development/arrow-voxel/icon-6e9cfd959a.webp",
