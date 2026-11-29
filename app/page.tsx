@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { SkillsTools } from "./skills-tools";
 import { SelfDevelopment } from "./self-development";
 
@@ -11,9 +11,10 @@ type Game = {
   subtitle: string;
   genre: string;
   publisher: string;
+  launchStatus?: string;
   artwork: string;
   screenshots: string[];
-  description: string;
+  description: ReactNode;
   appStore: string;
   googlePlay: string;
 };
@@ -28,7 +29,13 @@ const games: Game[] = [
     publisher: "Rollic Games",
     artwork: "/drop-away.jpg",
     screenshots: ["/launches/drop-away-01.jpg", "/launches/drop-away-02.jpg", "/launches/drop-away-03.jpg"],
-    description: "A vibrant color-matching puzzle built around spatial reasoning, clear interactions, and progressively layered challenges.",
+    description: (
+      <>
+        I helped shape the concept and contributed to <strong>progression and the player funnel</strong>. I stayed involved through performance reviews and publisher feedback, deepening my work on puzzle mechanics, difficulty pacing, and long-term engagement.
+        {"\n\n"}
+        Drop Away launched globally and <strong>surpassed five million downloads</strong>.
+      </>
+    ),
     appStore: "https://apps.apple.com/us/app/drop-away-color-puzzle/id6648791704",
     googlePlay: "https://play.google.com/store/apps/details?id=com.brewgames.dropaway",
   },
@@ -39,9 +46,16 @@ const games: Game[] = [
     subtitle: "War Zone",
     genre: "Strategy",
     publisher: "Voodoo",
+    launchStatus: "Pre-Global launch",
     artwork: "/battle-bag.jpg",
     screenshots: ["/battle-bag-gdd/appstore-defeat.webp", "/battle-bag-gdd/appstore-boss.webp", "/battle-bag-gdd/appstore-loadout.webp"],
-    description: "A tactical backpack strategy game where loadout placement, unit connections, and smart upgrades shape every auto-battle.",
+    description: (
+      <>
+        Battle Bag combines bag planning with a puzzle layer and builds on it with deep meta progression. I worked on design from concept and prototyping through soft launch and live development, owning the core and meta loops, the economy, <strong>over 100 levels</strong>, and <strong>more than 20 mechanics</strong>.
+        {"\n\n"}
+        The first prototype showed <strong>strong retention and playtime</strong>. Battle Bag went on to <strong>surpass five million downloads</strong> across iOS and Android.
+      </>
+    ),
     appStore: "https://apps.apple.com/us/app/battle-bag-war-zone/id6746075769",
     googlePlay: "https://play.google.com/store/apps/details?id=com.brewgames.battlebagwarzone",
   },
@@ -54,7 +68,13 @@ const games: Game[] = [
     publisher: "Brew Games",
     artwork: "/miner-tycoon.png",
     screenshots: ["/launches/miner-tycoon-01.jpg", "/launches/miner-tycoon-02.jpg", "/launches/miner-tycoon-03.jpg"],
-    description: "An explosive mining tycoon experience combining discovery, production chains, collection, and long-term progression.",
+    description: (
+      <>
+        A long-running hybrid casual title that has remained live for <strong>more than four years</strong>. Ongoing content updates and iteration turned a lightweight concept into a sustainable product. Miner Tycoon reached <strong>two million downloads across iOS and Android</strong>.
+        {"\n\n"}
+        I contributed to ideation, <strong>economy improvements</strong>, new features, and growth initiatives throughout its life cycle. I also helped develop <strong>monetization concepts</strong>.
+      </>
+    ),
     appStore: "https://apps.apple.com/us/app/miner-tycoon-big-dynamite/id1624886117",
     googlePlay: "https://play.google.com/store/apps/details?id=com.brewgames.minertycoonbigdynamite",
   },
@@ -215,25 +235,27 @@ export function Portfolio({ gddOnly = false }: { gddOnly?: boolean }) {
         <div className="launch-grid">
           {games.map((game) => (
             <article className="launch-card" key={game.slug} id={game.slug} aria-labelledby={`${game.slug}-title`}>
-              <div className="launch-meta"><span className="launch-publisher">{game.publisher}</span><span className="launch-status">GLOBAL RELEASE</span></div>
-              <div className="launch-heading">
-                <img src={game.artwork} alt="" width={64} height={64} loading="lazy" />
-                <div>
-                  <h3 id={`${game.slug}-title`}>{game.name}</h3>
-                  <p>{game.subtitle}</p>
+              <div className="launch-copy">
+                <div className="launch-heading">
+                  <img className="launch-icon" src={game.artwork} alt="" width={100} height={100} loading="lazy" />
+                  <div>
+                    <p className="launch-publisher">{game.publisher}</p>
+                    <h3 id={`${game.slug}-title`}>{game.name}: {game.subtitle}</h3>
+                    <p className="launch-meta">{game.genre} / {game.launchStatus ?? "Global launch"}</p>
+                  </div>
+                </div>
+                <p className="launch-description">{game.description}</p>
+                <div className="launch-role">ROLE <strong>Game Designer</strong></div>
+                <div className="launch-links" aria-label={`${game.name} links`}>
+                  <a href={game.appStore} target="_blank" rel="noreferrer" aria-label={`${game.name} on the App Store`}>App Store <span aria-hidden="true">↗</span></a>
+                  <a href={game.googlePlay} target="_blank" rel="noreferrer" aria-label={`${game.name} on Google Play`}>Google Play <span aria-hidden="true">↗</span></a>
+                  {game.slug === "battle-bag" && <a className="launch-gdd" href="/gdd">View GDD <span aria-hidden="true">↗</span></a>}
                 </div>
               </div>
-              <p className="launch-description">{game.description}</p>
-              <div className="launch-role">ROLE <strong>Game Designer</strong></div>
               <div className="launch-shots" aria-label={`${game.name} App Store screenshots`}>
                 {game.screenshots.map((src, index) => (
                   <img key={src} src={src} alt={`${game.name} — App Store screenshot ${index + 1}`} loading="lazy" decoding="async" />
                 ))}
-              </div>
-              <div className="launch-links" aria-label={`${game.name} links`}>
-                <a href={game.appStore} target="_blank" rel="noreferrer" aria-label={`${game.name} on the App Store`}>App Store <span aria-hidden="true">↗</span></a>
-                <a href={game.googlePlay} target="_blank" rel="noreferrer" aria-label={`${game.name} on Google Play`}>Google Play <span aria-hidden="true">↗</span></a>
-                {game.slug === "battle-bag" && <a className="launch-gdd" href="/gdd">View GDD <span aria-hidden="true">↗</span></a>}
               </div>
             </article>
           ))}
