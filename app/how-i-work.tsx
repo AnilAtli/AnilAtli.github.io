@@ -180,34 +180,36 @@ export function HowIWork() {
   return (
     <section className="how-i-work" id="how-i-work" aria-labelledby="how-i-work-title">
       <h2 id="how-i-work-title">How I Work<span>.</span></h2>
-      {galleries.map(({ id, title, asset, layout, description, bubbles, images }) => (
-        <section className="work-gallery" id={`work-${id}`} key={id} aria-labelledby={`work-title-${id}`}>
-          <h3 id={`work-title-${id}`}>{title}</h3>
-          <div className="work-gallery-content" data-bubbles={bubbles ? "" : undefined}>
-            {description && (
-              <div className="work-gallery-description">
-                {description.map((paragraph, index) => (
-                  <p key={index}>
-                    {bubbles && <span className="work-bubble-shape" aria-hidden="true" />}
-                    {paragraph}
-                  </p>
-                ))}
+      <div className="work-gallery-grid">
+        {galleries.map(({ id, title, asset, layout, description, bubbles, images }) => (
+          <section className="work-gallery" id={`work-${id}`} key={id} aria-labelledby={`work-title-${id}`}>
+            <h3 id={`work-title-${id}`}>{title}</h3>
+            <div className="work-gallery-content" data-bubbles={bubbles ? "" : undefined}>
+              {description && (
+                <div className="work-gallery-description">
+                  {description.map((paragraph, index) => (
+                    <p key={index}>
+                      {bubbles && <span className="work-bubble-shape" aria-hidden="true" />}
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              )}
+              <div className="work-gallery-images" data-layout={layout ?? "collage"}>
+                {images.map(([alt, width, height, extension = "webp"], index) => {
+                  const src = `/how-i-work/${asset}-${index + 1}.${extension}`;
+                  const image = <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />;
+                  return layout === "logos" ? (
+                    <div key={src}>{image}</div>
+                  ) : (
+                    <a href={src} target="_blank" rel="noopener noreferrer" key={src}>{image}</a>
+                  );
+                })}
               </div>
-            )}
-            <div className="work-gallery-images" data-layout={layout ?? "collage"}>
-              {images.map(([alt, width, height, extension = "webp"], index) => {
-                const src = `/how-i-work/${asset}-${index + 1}.${extension}`;
-                const image = <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />;
-                return layout === "logos" ? (
-                  <div key={src}>{image}</div>
-                ) : (
-                  <a href={src} key={src}>{image}</a>
-                );
-              })}
             </div>
-          </div>
-        </section>
-      ))}
+          </section>
+        ))}
+      </div>
     </section>
   );
 }
