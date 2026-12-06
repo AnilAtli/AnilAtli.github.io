@@ -1,9 +1,11 @@
+import type { ReactNode } from "react";
+
 type Gallery = {
   id: string;
   title: string;
   asset: string;
   layout?: "portraits" | "wide" | "logos";
-  description?: string[];
+  description?: ReactNode[];
   bubbles?: boolean;
   images: [alt: string, width: number, height: number, extension?: "svg" | "png"][];
 };
@@ -15,8 +17,8 @@ const galleries: Gallery[] = [
     asset: "documentation",
     bubbles: true,
     description: [
-      "I create living design documents that guide development across the product life cycle. They bring rules, level structures, gameplay sequences, tutorial flows, mockups, and visual references together in one place.",
-      "Clear, updated documentation keeps design, development, and art aligned.",
+      <>I create <strong>living design documents</strong> that guide <strong>development</strong> across the <strong>product life cycle</strong>. They bring rules, level structures, gameplay sequences, tutorial flows, mockups, and visual references together in one place.</>,
+      <><strong>Clear, updated</strong> documentation keeps design, development, and art <strong>aligned</strong>.</>,
     ],
     images: [
       ["Annotated inventory and gameplay screens", 896, 501],
@@ -31,8 +33,8 @@ const galleries: Gallery[] = [
     asset: "tools",
     bubbles: true,
     description: [
-      "I use Figma for UI flows, Canva for visual briefs, and Miro for detailed design documents. Office tools support calendars, balancing, and economy work, while Notion and Jira keep planning and tasks visible.",
-      "I have worked with both Kanban and Scrum workflows to set priorities and coordinate production.",
+      <>I use <strong>Figma</strong> for UI flows, <strong>Canva</strong> for visual briefs, and <strong>Miro</strong> for detailed design documents. <strong>Office tools</strong> support calendars, balancing, and economy work, while <strong>Notion</strong> and <strong>Jira</strong> keep planning and tasks visible.</>,
+      <>I have worked with both <strong>Kanban</strong> and <strong>Scrum</strong> workflows to set priorities and coordinate production.</>,
     ],
     images: [
       ["Flying boss gameplay sequence with notes", 948, 402],
@@ -46,7 +48,7 @@ const galleries: Gallery[] = [
     asset: "economy",
     bubbles: true,
     description: [
-      "I design economies for hybrid and midcore games, from currencies and reward pacing to meta progression and monetization. I developed this practice with Voodoo’s economy team on midcore games.",
+      <>I <strong>design economies</strong> for hybrid and midcore games, from currencies and reward pacing to meta progression and monetization. I developed this practice with <strong>Voodoo’s economy team</strong> on midcore games.</>,
     ],
     images: [
       ["Unit upgrade calculator, rarity growth, and level curves", 1529, 775, "png"],
@@ -61,8 +63,8 @@ const galleries: Gallery[] = [
     asset: "machinations",
     bubbles: true,
     description: [
-      "I build Machinations models to explore how economy, balancing, and progression systems behave across player sessions.",
-      "Monte Carlo runs help me test probabilistic systems such as gacha rewards, spot imbalances early, and assess long term outcomes before implementation.",
+      <>I build <strong>Machinations</strong> models to explore how <strong>economy</strong>, <strong>balancing</strong>, and <strong>progression systems</strong> behave across player sessions.</>,
+      <><strong>Monte Carlo</strong> runs help me test probabilistic systems such as <strong>gacha rewards</strong>, spot imbalances early, and assess <strong>long term outcomes</strong> before implementation.</>,
     ],
     images: [
       ["Machinations diagram of a booster purchase flow", 703, 477, "png"],
@@ -77,8 +79,8 @@ const galleries: Gallery[] = [
     layout: "portraits",
     bubbles: true,
     description: [
-      "I use language models and generative tools to prototype game mechanics and communicate exactly how they should be implemented. My freelance work in model training, evaluation, and quality assurance (QA) sharpened that approach.",
-      "For game teams, I build early prototypes and write clear specifications so developers can implement systems faster.",
+      <>I use language models and generative tools to <strong>prototype game mechanics</strong> and communicate exactly how they should be implemented. My freelance work in model training, evaluation, and quality assurance (QA) sharpened that approach.</>,
+      <>For game teams, I build <strong>early prototypes</strong> and write clear specifications so developers can implement systems <strong>faster</strong>.</>,
     ],
     images: [
       ["Prototype with a hexagonal board", 239, 579],
@@ -92,8 +94,8 @@ const galleries: Gallery[] = [
     asset: "research",
     bubbles: true,
     description: [
-      "Brainstorming with the team turns rough concepts into prototypes worth testing.",
-      "Puzzle and midcore games have shaped how I study new launches and player expectations. I look for strong combinations of proven mechanics and original interaction ideas.",
+      <><strong>Brainstorming</strong> with the team turns rough concepts into <strong>prototypes</strong> worth testing.</>,
+      <><strong>Puzzle and midcore games</strong> have shaped how I study new launches and player expectations. I look for strong combinations of <strong>proven mechanics</strong> and <strong>original interaction ideas</strong>.</>,
     ],
     images: [
       ["Forge Master concept brief", 517, 287],
@@ -107,8 +109,8 @@ const galleries: Gallery[] = [
     asset: "balancing",
     bubbles: true,
     description: [
-      "I build parameter tables, difficulty curves, currency flows, and session models to shape progression.",
-      "Retention, playtime, attempts, conversion, and churn tell me where the pacing needs another pass.",
+      <>I build <strong>parameter tables, difficulty curves, currency flows, and session models</strong> to shape <strong>progression</strong>.</>,
+      <><strong>Retention, playtime, attempts, conversion</strong>, and <strong>churn</strong> tell me where the <strong>pacing</strong> needs another pass.</>,
     ],
     images: [
       ["Summon system and difficulty tuning board", 600, 510],
@@ -123,8 +125,8 @@ const galleries: Gallery[] = [
     layout: "wide",
     bubbles: true,
     description: [
-      "I use data dashboards and analytics to connect design choices with player behavior. I track engagement, progression, monetization, and acquisition, then use those signals to guide balancing, tests, and live updates.",
-      "Granular events such as currency flows and feature interactions help reveal friction that top level KPIs miss.",
+      <>I use <strong>data dashboards</strong> and <strong>analytics</strong> to connect design choices with <strong>player behavior</strong>. I track <strong>engagement, progression, monetization, and acquisition</strong>, then use those signals to guide <strong>balancing, tests, and live updates</strong>.</>,
+      <>Granular events such as <strong>currency flows</strong> and <strong>feature interactions</strong> help reveal friction that top level KPIs miss.</>,
     ],
     images: [["Analytics dashboard with time-series charts", 800, 339]],
   },
@@ -134,8 +136,8 @@ const galleries: Gallery[] = [
     asset: "mockups",
     bubbles: true,
     description: [
-      "I stay close to implementation, reviewing screen states, interaction details, hierarchy, and usability until the experience feels coherent.",
-      "I create detailed UI mockups and complete flows in Figma, Miro, and Canva so art and development have a clear target.",
+      <>I stay close to implementation, reviewing screen states, interaction details, hierarchy, and usability until the <strong>experience feels coherent</strong>.</>,
+      <>I create detailed UI mockups and complete flows in <strong>Figma</strong>, <strong>Miro</strong>, and <strong>Canva</strong> so art and development have a <strong>clear target</strong>.</>,
     ],
     images: [
       ["Piggy bank screens and specifications", 542, 413],
@@ -149,8 +151,8 @@ const galleries: Gallery[] = [
     asset: "marketing",
     bubbles: true,
     description: [
-      "I work with creative teams on ad concepts, store visuals, and custom gameplay scenarios that show a game’s strongest moments. I have also managed store pages, from naming and copy to assets and attribution setup.",
-      "For playable ads and acquisition, I study competing creatives and use Adjust data to evaluate channel performance.",
+      <>I work with creative teams on <strong>ad concepts</strong>, <strong>store visuals</strong>, and <strong>custom gameplay scenarios</strong> that show a game’s strongest moments. I have also managed <strong>store pages</strong>, from naming and copy to assets and <strong>attribution setup</strong>.</>,
+      <>For <strong>playable ads</strong> and <strong>acquisition</strong>, I study competing creatives and use <strong>Adjust</strong> data to evaluate <strong>channel performance</strong>.</>,
     ],
     images: [
       ["Ad storyboard and four examples of gameplay creatives", 834, 658],
@@ -164,8 +166,8 @@ const galleries: Gallery[] = [
     layout: "logos",
     bubbles: true,
     description: [
-      "I have worked with Rollic and Voodoo across prototyping, market testing, soft launch, live operations, and global launch.",
-      "Publisher collaboration has made me comfortable working with product, marketing, user acquisition, analytics, and economy teams across different strategies and goals.",
+      <>I have worked with <strong>Rollic</strong> and <strong>Voodoo</strong> across prototyping, market testing, soft launch, live operations, and global launch.</>,
+      <>Publisher collaboration has made me comfortable working with <strong>product, marketing, user acquisition, analytics</strong>, and <strong>economy teams</strong> across different strategies and goals.</>,
     ],
     images: [
       ["Voodoo", 320, 180, "svg"],
@@ -184,8 +186,8 @@ export function HowIWork() {
           <div className="work-gallery-content" data-bubbles={bubbles ? "" : undefined}>
             {description && (
               <div className="work-gallery-description">
-                {description.map((paragraph) => (
-                  <p key={paragraph}>
+                {description.map((paragraph, index) => (
+                  <p key={index}>
                     {bubbles && <span className="work-bubble-shape" aria-hidden="true" />}
                     {paragraph}
                   </p>
