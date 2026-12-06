@@ -207,7 +207,7 @@ export function Portfolio({ gddOnly = false }: { gddOnly?: boolean }) {
       <section className="profile-strip" id="top" aria-labelledby="intro-title">
         <div className="profile-strip-copy">
           <h1 id="intro-title">ANIL<br /><em>ATLI</em></h1>
-          <p>Game designer with 2+ years of experience, turning simple interactions into readable systems, satisfying decisions, and games built to scale.</p>
+          <p>Game designer with 3+ years of experience, turning simple interactions into readable systems, satisfying decisions, and games built to scale.</p>
           <div className="profile-actions">
             <a href="#games">View selected work <b>↓</b></a>
             <a href="https://www.linkedin.com/in/anilatli/" target="_blank" rel="noreferrer">LinkedIn <b>↗</b></a>
@@ -551,11 +551,11 @@ export function Portfolio({ gddOnly = false }: { gddOnly?: boolean }) {
         </div>
         <div className="about-copy">
           <p className="lead">I design the player experience and get close enough to the build to prove it works.</p>
-          <p>For 2+ years, I’ve worked across systems design, rapid prototyping, level flow, balancing, and implementation. I’m most useful where a team needs clear design thinking, fast iteration, and honest collaboration.</p>
+          <p>For 3+ years, I’ve worked across systems design, rapid prototyping, level flow, balancing, and implementation. I’m most useful where a team needs clear design thinking, fast iteration, and honest collaboration.</p>
           <div className="about-stats">
             <div><strong>3</strong><span>Published titles</span></div>
             <div><strong>10M+</strong><span>Downloads</span></div>
-            <div><strong>2+</strong><span>Years designing games</span></div>
+            <div><strong>3+</strong><span>Years designing games</span></div>
           </div>
         </div>
       </section>
