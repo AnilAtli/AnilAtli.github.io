@@ -12,7 +12,6 @@ type Game = {
   subtitle: string;
   genre: string;
   publisher: string;
-  launchStatus?: string;
   artwork: string;
   screenshots: string[];
   description: ReactNode;
@@ -47,7 +46,6 @@ const games: Game[] = [
     subtitle: "War Zone",
     genre: "Strategy",
     publisher: "Voodoo",
-    launchStatus: "Pre-Global launch",
     artwork: "/battle-bag.jpg",
     screenshots: ["/battle-bag-gdd/appstore-defeat.webp", "/battle-bag-gdd/appstore-boss.webp", "/battle-bag-gdd/appstore-loadout.webp"],
     description: (
@@ -243,7 +241,7 @@ export function Portfolio({ gddOnly = false }: { gddOnly?: boolean }) {
                   <div>
                     <p className="launch-publisher">{game.publisher}</p>
                     <h3 id={`${game.slug}-title`}>{game.name}: {game.subtitle}</h3>
-                    <p className="launch-meta">{game.genre} / {game.launchStatus ?? "Global launch"}</p>
+                    <p className="launch-meta">{game.genre}</p>
                   </div>
                 </div>
                 <p className="launch-description">{game.description}</p>
