@@ -1,6 +1,7 @@
 "use client";
 
 import { type ReactNode, useEffect, useState } from "react";
+import { HowIWork } from "./how-i-work";
 import { SkillsTools } from "./skills-tools";
 import { SelfDevelopment } from "./self-development";
 
@@ -190,6 +191,7 @@ export function Portfolio({ gddOnly = false }: { gddOnly?: boolean }) {
             <span>GDD</span>
           </a>
           <a href={gddOnly ? "/#games" : "#games"} onClick={() => setMenuOpen(false)}>Games</a>
+          <a href={gddOnly ? "/#how-i-work" : "#how-i-work"} onClick={() => setMenuOpen(false)}>How I Work</a>
           <a href={gddOnly ? "/#prototypes" : "#prototypes"} onClick={() => setMenuOpen(false)}>Prototypes</a>
           <a href={gddOnly ? "/#self-development" : "#self-development"} onClick={() => setMenuOpen(false)}>Self Development</a>
           <a href={gddOnly ? "/#about" : "#about"} onClick={() => setMenuOpen(false)}>About</a>
@@ -261,6 +263,8 @@ export function Portfolio({ gddOnly = false }: { gddOnly?: boolean }) {
           ))}
         </div>
       </section>
+
+      <HowIWork />
 
       <section className="prototypes" id="prototypes">
         <div className="prototype-intro">
